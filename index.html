@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Caren Car Wash — Lavagem e polimento no bairro São Francisco. Agende pelo WhatsApp!" />
+  <title>Caren Car Wash | Lavagem no São Francisco</title>
+
+  <!-- Google Fonts: Rubik + Nunito Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Rubik', 'sans-serif'],
+            body: ['Nunito Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              yellow: '#FBBF24',
+              dark:   '#D97706',
+              amber:  '#FEF3C7',
+            },
+            wa: {
+              green: '#25D366',
+              dark:  '#128C7E',
+              light: '#DCF8C6',
+            },
+            slate: {
+              950: '#0F172A',
+            },
+          },
+          keyframes: {
+            pulse_cta: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(37,211,102,0.5)' },
+              '50%':       { boxShadow: '0 0 0 12px rgba(37,211,102,0)' },
+            },
+          },
+          animation: {
+            'pulse-cta': 'pulse_cta 2s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Rubik', sans-serif;
+    }
+
+    /* Hero geometric pattern */
+    .hero-pattern {
+      background-color: #0F172A;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(251,191,36,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(251,191,36,0.10) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fbbf24' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Navbar shadow on scroll */
+    .navbar-scroll {
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    /* WhatsApp pulse (respects reduced motion) */
+    @media (prefers-reduced-motion: no-preference) {
+      .btn-wa-pulse {
+        animation: pulse_cta 2s ease-in-out infinite;
+      }
+    }
+
+    /* Card hover */
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(251,191,36,0.15);
+    }
+    .benefit-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Focus ring */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #FBBF24;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ===== NAVBAR ===== -->
+  <header
+    id="navbar"
+    class="fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300"
+    role="banner"
+  >
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Logo texto -->
+      <a href="#hero" class="flex items-center gap-2" aria-label="Caren Car Wash — início">
+        <!-- Ícone carro (SVG Lucide) -->
+        <span class="flex items-center justify-center w-9 h-9 rounded-full bg-brand-yellow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v5"/>
+            <circle cx="16" cy="17" r="2"/><circle cx="8" cy="17" r="2"/>
+            <path d="M15 17H9m-6 0H1m20 0h-2M5 9h11"/>
+          </svg>
+        </span>
+        <span class="font-heading font-700 text-lg leading-tight text-slate-950">
+          Caren<span class="text-brand-dark"> Car Wash</span>
+        </span>
+      </a>
+
+      <!-- Mini CTA WhatsApp -->
+      <a
+        href="https://wa.me/559286275359?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20voc%C3%AAs%20e%20gostaria%20de%20saber%20os%20valores%20para%20lavar%20meu%20carro%2Fmoto."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 bg-wa-green hover:bg-wa-dark text-white font-semibold text-sm px-4 py-2.5 rounded-full transition-colors duration-200 min-h-[44px]"
+        aria-label="Agendar pelo WhatsApp"
+      >
+        <!-- WhatsApp icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+        <span class="hidden sm:inline">Agendar</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section
+      id="hero"
+      class="hero-pattern min-h-[100dvh] flex flex-col items-center justify-center text-center px-5 pt-20"
+      aria-label="Seção principal"
+    >
+      <!-- Badge -->
+      <span class="inline-flex items-center gap-1.5 bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow text-xs font-semibold px-3 py-1 rounded-full mb-6 tracking-wide uppercase">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Bairro São Francisco
+      </span>
+
+      <!-- Headline -->
+      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight max-w-2xl mb-4">
+        Seu carro <span class="text-brand-yellow">limpo e brilhando</span>,<br/>
+        sem complicação.
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-slate-400 text-lg sm:text-xl max-w-lg mb-10 leading-relaxed">
+        Cuidando do seu carro com carinho no São Francisco.
+      </p>
+
+      <!-- CTA Principal -->
+      <a
+        href="https://wa.me/559286275359?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20voc%C3%AAs%20e%20gostaria%20de%20saber%20os%20valores%20para%20lavar%20meu%20carro%2Fmoto."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-wa-pulse inline-flex items-center gap-3 bg-wa-green hover:bg-wa-dark text-white font-heading font-bold text-lg px-8 py-5 rounded-2xl transition-colors duration-200 min-h-[60px] shadow-lg shadow-wa-green/30"
+        aria-label="Agendar lavagem pelo WhatsApp"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+        Agendar Lavagem no WhatsApp
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <!-- Seta scroll -->
+      <a href="#beneficios" class="mt-16 flex flex-col items-center gap-1 text-slate-500 hover:text-brand-yellow transition-colors duration-200" aria-label="Ver mais">
+        <span class="text-xs font-medium tracking-widest uppercase">Saiba mais</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-bounce" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </section>
+
+    <!-- ===== BENEFÍCIOS ===== -->
+    <section id="beneficios" class="py-20 px-5 bg-white" aria-labelledby="beneficios-titulo">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Título seção -->
+        <div class="text-center mb-14">
+          <span class="inline-block text-brand-dark font-semibold text-sm uppercase tracking-widest mb-2">Por que a gente?</span>
+          <h2 id="beneficios-titulo" class="font-heading text-3xl sm:text-4xl font-bold text-slate-950">
+            Tudo o que você precisa,<br/>num só lugar.
+          </h2>
+        </div>
+
+        <!-- 3 Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+          <!-- Card 1: Lavagem Detalhada -->
+          <article class="benefit-card border border-slate-100 rounded-2xl p-8 text-center bg-white">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-amber mb-5" aria-hidden="true">
+              <!-- Droplets icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/>
+                <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-950 mb-2">Lavagem Detalhada</h3>
+            <p class="text-slate-500 text-base leading-relaxed">Cuidado extremo com a pintura e cada detalhe do seu veículo.</p>
+          </article>
+
+          <!-- Card 2: Atendimento Rápido -->
+          <article class="benefit-card border border-slate-100 rounded-2xl p-8 text-center bg-white">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-amber mb-5" aria-hidden="true">
+              <!-- Zap icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-950 mb-2">Atendimento Rápido</h3>
+            <p class="text-slate-500 text-base leading-relaxed">Otimizamos o seu tempo para que você saia satisfeito mais rápido.</p>
+          </article>
+
+          <!-- Card 3: Fácil Acesso -->
+          <article class="benefit-card border border-slate-100 rounded-2xl p-8 text-center bg-white">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-amber mb-5" aria-hidden="true">
+              <!-- MapPin icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-950 mb-2">Fácil Acesso</h3>
+            <p class="text-slate-500 text-base leading-relaxed">Bem no coração do São Francisco, pertinho de você.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LOCALIZAÇÃO ===== -->
+    <section id="localizacao" class="py-20 px-5 bg-slate-50" aria-labelledby="localizacao-titulo">
+      <div class="max-w-5xl mx-auto">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+          <!-- Info -->
+          <div>
+            <span class="inline-block text-brand-dark font-semibold text-sm uppercase tracking-widest mb-3">Como chegar</span>
+            <h2 id="localizacao-titulo" class="font-heading text-3xl sm:text-4xl font-bold text-slate-950 mb-6">
+              Estamos te<br/>esperando!
+            </h2>
+
+            <!-- Endereço -->
+            <div class="flex items-start gap-4 mb-5">
+              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-brand-yellow flex items-center justify-center mt-0.5" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-heading font-bold text-slate-950 text-lg">Rua General Carneiro, 204</p>
+                <p class="text-slate-500">Bairro São Francisco</p>
+              </div>
+            </div>
+
+            <!-- Horários -->
+            <div class="flex items-start gap-4 mb-8">
+              <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-brand-yellow flex items-center justify-center mt-0.5" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-heading font-bold text-slate-950 text-lg">Horários</p>
+                <p class="text-slate-500">Segunda a Sexta: <strong class="text-slate-700">8h – 18h</strong></p>
+                <p class="text-slate-500">Sábado: <strong class="text-slate-700">8h – 17h</strong></p>
+                <p class="text-slate-400 text-sm mt-1">Domingos: fechado</p>
+              </div>
+            </div>
+
+            <!-- Botão Maps -->
+            <a
+              href="https://maps.google.com/?q=Rua+General+Carneiro,+204,+S%C3%A3o+Francisco"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 border-2 border-brand-yellow bg-brand-yellow hover:bg-brand-dark hover:border-brand-dark text-slate-950 hover:text-white font-heading font-bold text-base px-7 py-4 rounded-xl transition-all duration-200 min-h-[52px]"
+              aria-label="Ver rota no Google Maps"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Ver Rota no Google Maps
+            </a>
+          </div>
+
+          <!-- Card decorativo / mapa placeholder -->
+          <div class="rounded-2xl overflow-hidden border-2 border-brand-yellow/30 shadow-xl bg-slate-100 min-h-[280px] flex flex-col items-center justify-center p-8 text-center">
+            <div class="w-16 h-16 rounded-full bg-brand-yellow/20 flex items-center justify-center mb-4" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <p class="font-heading font-bold text-slate-700 text-lg mb-1">Caren Car Wash</p>
+            <p class="text-slate-500 text-sm">Rua General Carneiro, 204</p>
+            <p class="text-slate-400 text-sm">São Francisco</p>
+            <a
+              href="https://maps.google.com/?q=Rua+General+Carneiro,+204,+S%C3%A3o+Francisco"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 text-brand-dark font-semibold text-sm underline underline-offset-2 hover:text-brand-yellow transition-colors duration-150"
+            >Abrir no Google Maps →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA FINAL (antes do footer) ===== -->
+    <section class="py-16 px-5 bg-white text-center" aria-label="Chamada para ação final">
+      <div class="max-w-xl mx-auto">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-slate-950 mb-3">
+          Pronto para dar brilho ao seu carro?
+        </h2>
+        <p class="text-slate-500 text-lg mb-8">É só mandar uma mensagem. A gente responde rapidinho!</p>
+        <a
+          href="https://wa.me/559286275359?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20voc%C3%AAs%20e%20gostaria%20de%20saber%20os%20valores%20para%20lavar%20meu%20carro%2Fmoto."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wa-pulse inline-flex items-center gap-3 bg-wa-green hover:bg-wa-dark text-white font-heading font-bold text-lg px-8 py-5 rounded-2xl transition-colors duration-200 min-h-[60px] shadow-lg shadow-wa-green/25"
+          aria-label="Saber o preço pelo WhatsApp"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+          Saber o Preço no WhatsApp
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-slate-900 text-slate-400 py-12 px-5" role="contentinfo">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-8">
+
+        <!-- Logo + tagline -->
+        <div class="text-center sm:text-left">
+          <p class="font-heading font-bold text-white text-xl mb-1">
+            Caren <span class="text-brand-yellow">Car Wash</span>
+          </p>
+          <p class="text-sm text-slate-500">Cuidando do seu carro com carinho.</p>
+        </div>
+
+        <!-- Instagram -->
+        <a
+          href="https://instagram.com/caren_car_wash"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-slate-300 hover:text-brand-yellow transition-colors duration-200 font-semibold"
+          aria-label="Siga a Caren Car Wash no Instagram"
+        >
+          <!-- Instagram icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          @caren_car_wash
+        </a>
+
+        <!-- WhatsApp link footer -->
+        <a
+          href="https://wa.me/559286275359?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20voc%C3%AAs%20e%20gostaria%20de%20saber%20os%20valores%20para%20lavar%20meu%20carro%2Fmoto."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-wa-green hover:text-white transition-colors duration-200 font-semibold text-sm"
+          aria-label="Falar pelo WhatsApp"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+          (92) 8627-5359
+        </a>
+
+      </div>
+
+      <div class="border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-600">
+        &copy; 2025 Caren Car Wash. Todos os direitos reservados.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Navbar shadow on scroll -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        navbar.classList.add('navbar-scroll');
+      } else {
+        navbar.classList.remove('navbar-scroll');
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
